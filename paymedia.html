@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaCompanyPay - Payment Gateway</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            color: #000000;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .payment-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ffed4e;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .card-display {
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            color: rgb(0, 0, 0);
+            margin-bottom: 2rem;
+            min-height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .card-number {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .card-holder,
+        .card-expiry {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .method-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-btn:hover {
+            border-color: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        .method-btn.active {
+            border-color: #ffed4e;
+            background: #f0f4ff;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .security-info {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .summary-title {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #ffed4e;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .item-name {
+            color: #666;
+        }
+
+        .item-price {
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="payment-card">
+            <div class="logo">
+                <h1>🔒 Media CompanyPay</h1>
+            </div>
+
+            <div class="payment-header">
+                <h2>Payment Details</h2>
+                <p>Complete your secure payment</p>
+            </div>
+
+            <div class="payment-methods">
+                <button class="method-btn active">💳</button>
+                <button class="method-btn">🏦</button>
+                <button class="method-btn">📱</button>
+            </div>
+
+            <div class="card-display">
+                <div class="card-chip"></div>
+                <div class="card-number">•••• •••• •••• ••••</div>
+                <div class="card-details">
+                    <div class="card-holder">
+                        <span class="card-label">Card Holder</span>
+                        <span></span>
+                    </div>
+                    <div class="card-expiry">
+                        <span class="card-label">Expires</span>
+                        <span>mm/dd</span>
+                    </div>
+                </div>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="John Doe" value="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com">
+                </div>
+
+              <center>
+                <a href="./REsaultt.html" class="btn-large">Pay Now - $125.50</a> <style> .btn-large { display: inline-block; padding: 20px 50px; background: linear-gradient(135deg, #ffff00 0%, #ffbb00 100%); color: rgb(0, 0, 0); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; font-weight: bold; font-size: 1.0em; box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3); } .btn-large:hover { background: linear-gradient(135deg, #ffff00 0%, #ffbb00 100%); transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); } </style> </center>   
+               </center> 
+
+                <div class="security-info">
+                    🔒 Your payment information is secure and encrypted
+                </div>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3 class="summary-title">Order Summary</h3>
+            
+            <div class="summary-item">
+                <span class="item-name">Premium Subscription</span>
+                <span class="item-price">$99.00</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="item-name">Additional Features</span>
+                <span class="item-price">$19.99</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="item-name">Tax (5%)</span>
+                <span class="item-price">$5.95</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="item-name">Discount</span>
+                <span class="item-price" style="color: #43e97b;">-$10.00</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="item-name">Total Amount</span>
+                <span class="item-price">$125.50</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

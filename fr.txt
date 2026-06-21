@@ -1,0 +1,3 @@
+Dropbox is a cloud-based file hosting service that lets you store, sync, share, and collaborate on files and folders from anywhere, across multiple devices, using a desktop app, mobile app, or web browser
+
+Dropbox යනු වලාකුළු මත පදනම් වූ ගොනු සත්කාරක සේවාවක් වන අතර එය ඔබට ඕනෑම තැනක සිට, බහු උපාංග හරහා, ඩෙස්ක්ටොප් යෙදුමක්, ජංගම යෙදුමක් හෝ වෙබ් බ්‍රව්සරයක් භාවිතයෙන් ගොනු සහ ෆෝල්ඩර ගබඩා කිරීමට, සමමුහුර්ත කිරීමට, බෙදා ගැනීමට සහ සහයෝගයෙන් කටයුතු කිරීමට ඉඩ සලසයි.

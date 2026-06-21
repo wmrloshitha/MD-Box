@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petal & Co. — Flower Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #faf8f4;
+    color: #2a2318;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    background: #fff;
+    border-bottom: 0.5px solid #e5ddd0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: #2a2318;
+  }
+
+  .nav-logo span { color: #b05c3a; font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b5c4a;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: #b05c3a; }
+
+  .cart-btn {
+    background: #2a2318;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+
+  .cart-btn:hover { background: #b05c3a; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    background: #f5ede2;
+  }
+
+  .hero-text {
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b05c3a;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: #1e1810;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title em { font-style: italic; color: #b05c3a; }
+
+  .hero-desc {
+    font-size: 14px;
+    color: #7a6a58;
+    line-height: 1.8;
+    max-width: 340px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta { display: flex; gap: 12px; align-items: center; }
+
+  .btn-primary {
+    background: #b05c3a;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #8f4929; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: #2a2318;
+    border: 0.5px solid #2a2318;
+    padding: 12px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: #2a2318; color: #fff; }
+
+  .hero-visual {
+    background: #e8d8c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-flower-art {
+    font-size: 120px;
+    opacity: 0.7;
+    animation: float 4s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  .hero-decoration {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.3;
+    user-select: none;
+  }
+
+  .d1 { top: 20%; left: 15%; animation: float 5s ease-in-out infinite 1s; }
+  .d2 { bottom: 20%; right: 15%; animation: float 6s ease-in-out infinite 2s; }
+  .d3 { top: 60%; left: 60%; animation: float 4.5s ease-in-out infinite 0.5s; }
+
+  .section { padding: 3rem 2rem; }
+
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b05c3a;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: #1e1810;
+  }
+
+  .categories {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cat-btn {
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border: 0.5px solid #d4c4b4;
+    background: transparent;
+    color: #7a6a58;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .cat-btn.active, .cat-btn:hover {
+    background: #2a2318;
+    color: #fff;
+    border-color: #2a2318;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 0.5px solid #ece2d5;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(42,35,24,0.08);
+  }
+
+  .product-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    background: #f8f2ea;
+    user-select: none;
+  }
+
+  .product-info { padding: 1rem; }
+
+  .product-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #b05c3a;
+    margin-bottom: 4px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1e1810;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: #9a8a78;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price { font-size: 17px; font-weight: 500; color: #2a2318; }
+
+  .add-btn {
+    background: #2a2318;
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    line-height: 1;
+  }
+
+  .add-btn:hover { background: #b05c3a; transform: scale(1.1); }
+  .added-flash { background: #4a7c4e !important; transform: scale(1.15) !important; }
+
+  .banner {
+    background: #2a2318;
+    color: #f5ede2;
+    padding: 2rem;
+    text-align: center;
+    margin: 1rem 0;
+  }
+
+  .banner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .banner-sub {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #c4a882;
+    margin-bottom: 1.2rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2a2318;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Jost', sans-serif;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .cart-count {
+    background: #b05c3a;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+  }
+
+  footer {
+    background: #1e1810;
+    color: #9a8a78;
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: #f5ede2; font-weight: 400; }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 200px; }
+    .hero-title { font-size: 36px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Petal & <span>Co.</span></div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#">Occasions</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="showCart()">
+    🛍 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">✦ Fresh daily · Hand-arranged</p>
+    <h1 class="hero-title">Flowers that<br><em>speak</em> for you</h1>
+    <p class="hero-desc">Curated bouquets and arrangements for every moment — from quiet gestures to grand celebrations.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-outline">Custom Order</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-decoration d1">🌿</div>
+    <div class="hero-decoration d3">🌾</div>
+    <div class="hero-flower-art"><img src="./download.jpg" alt="Description" width="250" height="250" alt="Description"></div>
+    <div class="hero-decoration d2">🍃</div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-header">
+    <p class="section-tag">Our Collection</p>
+    <h2 class="section-title">Seasonal Arrangements</h2>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('all', this)">All</button>
+    <button class="cat-btn" onclick="filterCat('bouquet', this)">Bouquets</button>
+    <button class="cat-btn" onclick="filterCat('single', this)">Single Stems</button>
+    <button class="cat-btn" onclick="filterCat('gift', this)">Gift Sets</button>
+    <button class="cat-btn" onclick="filterCat('plant', this)">Plants</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="banner">
+  <p class="banner-title">Free same-day delivery on orders over $60</p>
+  <p class="banner-sub">Order before 2pm · Local delivery only</p>
+  <button class="btn-primary">Learn More</button>
+</div>
+
+<footer>
+  <p><strong>Petal & Co.</strong> — Handcrafted with love · Est. 2019</p>
+  <p style="margin-top:6px">📍 12 Bloom Lane · hello@petalandco.com</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { id:1,  name:"Garden Romance",  tag:"Bestseller", emoji:"💐", desc:"Roses, peonies & garden blooms",    price:48, cat:"bouquet" },
+  { id:2,  name:"Sunset Warmth",   tag:"Seasonal",   emoji:"🌻", desc:"Sunflowers & golden autumn stems",  price:36, cat:"bouquet" },
+  { id:3,  name:"Wild at Heart",   tag:"New",        emoji:"🌷", desc:"Wildflower meadow mix",             price:42, cat:"bouquet" },
+  { id:4,  name:"Single Rose",     tag:"Classic",    emoji:"🌹", desc:"Long-stem premium rose",            price:12, cat:"single"  },
+  { id:5,  name:"Tulip Trio",      tag:"Spring",     emoji:"🌷", desc:"Three seasonal tulips",             price:18, cat:"single"  },
+  { id:6,  name:"White Lily",      tag:"Elegant",    emoji:"🤍", desc:"Pure white oriental lily",          price:15, cat:"single"  },
+  { id:7,  name:"Luxury Gift Box", tag:"Gift",       emoji:"🎁", desc:"Flowers + chocolates + card",       price:75, cat:"gift"    },
+  { id:8,  name:"Pamper Set",      tag:"Gift",       emoji:"🛁", desc:"Mini bouquet + bath salts",         price:58, cat:"gift"    },
+  { id:9,  name:"Potted Orchid",   tag:"Lasting",    emoji:"🌺", desc:"White phalaenopsis orchid",         price:45, cat:"plant"   },
+  { id:10, name:"Succulent Trio",  tag:"Easy Care",  emoji:"🌵", desc:"Three curated succulents",          price:32, cat:"plant"   },
+  { id:11, name:"Spring Pastel",   tag:"Limited",    emoji:"🌸", desc:"Soft pinks & lavender mix",         price:52, cat:"bouquet" },
+  { id:12, name:"Eucalyptus Bunch",tag:"Aromatic",   emoji:"🌿", desc:"Fresh fragrant eucalyptus",         price:22, cat:"single"  },
+];
+
+let cart = 0;
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <p class="product-tag">${p.tag}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <span class="product-price">$${p.price}</span>
+          <button class="add-btn" onclick="addToCart(${p.id}, this)" aria-label="Add ${p.name} to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id, btn) {
+  cart++;
+  document.getElementById('cartCount').textContent = cart;
+  btn.textContent = '✓';
+  btn.classList.add('added-flash');
+  const p = products.find(x => x.id === id);
+  showToast(p.emoji + ' ' + p.name + ' added to cart!');
+  setTimeout(() => { btn.textContent = '+'; btn.classList.remove('added-flash'); }, 1200);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function showCart() {
+  if (cart === 0) { showToast('Your cart is empty — add some flowers! 🌸'); return; }
+  showToast('You have ' + cart + ' item' + (cart > 1 ? 's' : '') + ' in your cart');
+}
+
+renderProducts('all');
+</script>
+</body>
+</html>

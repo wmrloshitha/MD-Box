@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/DELL/Downloads/desamannn/New%20year/f.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .year {
+            font-size: 8em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 2s infinite, scaleIn 1s ease-out;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .message {
+            font-size: 1.5em;
+            margin: 30px 0;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .countdown {
+            font-size: 2em;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(20);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.5);
+            }
+        }
+
+        .wishes {
+            margin-top: 50px;
+            font-size: 1.2em;
+            line-height: 1.8;
+            animation: fadeIn 3s ease-out;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <script>
+        // Create stars
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+        }
+
+        // Create fireworks
+        setInterval(() => {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            document.body.appendChild(firework);
+            
+            setTimeout(() => firework.remove(), 1000);
+        }, 500);
+
+        // Countdown to midnight
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const nextYear = new Date(currentYear + 1, 0, 1);
+            const diff = nextYear - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('time').innerHTML = 
+                `${days}d ${hours}h ${minutes}m ${seconds}s until ${currentYear + 1}`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script><div class="star" style="left: 35.5929%; top: 8.39301%; animation-delay: 0.485268s;"></div><div class="star" style="left: 98.3461%; top: 11.1345%; animation-delay: 1.22011s;"></div><div class="star" style="left: 71.7481%; top: 35.8278%; animation-delay: 0.408014s;"></div><div class="star" style="left: 10.5869%; top: 52.6725%; animation-delay: 1.99271s;"></div><div class="star" style="left: 46.5544%; top: 68.3242%; animation-delay: 1.73874s;"></div><div class="star" style="left: 74.6527%; top: 65.1533%; animation-delay: 1.36622s;"></div><div class="star" style="left: 33.6762%; top: 31.5156%; animation-delay: 0.211148s;"></div><div class="star" style="left: 37.6767%; top: 17.0325%; animation-delay: 0.607435s;"></div><div class="star" style="left: 2.63215%; top: 53.067%; animation-delay: 1.03857s;"></div><div class="star" style="left: 43.1248%; top: 75.321%; animation-delay: 0.610112s;"></div><div class="star" style="left: 94.196%; top: 9.75954%; animation-delay: 1.69157s;"></div><div class="star" style="left: 6.57618%; top: 18.7167%; animation-delay: 0.565251s;"></div><div class="star" style="left: 93.8061%; top: 33.3904%; animation-delay: 0.469408s;"></div><div class="star" style="left: 75.9434%; top: 47.4054%; animation-delay: 1.12423s;"></div><div class="star" style="left: 63.7097%; top: 42.2957%; animation-delay: 1.71805s;"></div><div class="star" style="left: 47.615%; top: 3.62349%; animation-delay: 1.14069s;"></div><div class="star" style="left: 49.9644%; top: 58.8719%; animation-delay: 0.718152s;"></div><div class="star" style="left: 56.1262%; top: 81.7131%; animation-delay: 1.20902s;"></div><div class="star" style="left: 64.2444%; top: 98.8996%; animation-delay: 0.0535899s;"></div><div class="star" style="left: 37.636%; top: 77.2244%; animation-delay: 1.96515s;"></div><div class="star" style="left: 62.7213%; top: 91.9241%; animation-delay: 1.59056s;"></div><div class="star" style="left: 49.6915%; top: 14.4799%; animation-delay: 1.66263s;"></div><div class="star" style="left: 83.0436%; top: 31.8941%; animation-delay: 1.35182s;"></div><div class="star" style="left: 55.3325%; top: 6.14686%; animation-delay: 1.92369s;"></div><div class="star" style="left: 7.82927%; top: 58.4744%; animation-delay: 0.698435s;"></div><div class="star" style="left: 35.5701%; top: 9.80682%; animation-delay: 0.343661s;"></div><div class="star" style="left: 55.6617%; top: 97.9516%; animation-delay: 1.19865s;"></div><div class="star" style="left: 11.0574%; top: 88.5111%; animation-delay: 1.34488s;"></div><div class="star" style="left: 49.8118%; top: 37.3809%; animation-delay: 1.49253s;"></div><div class="star" style="left: 3.93809%; top: 46.7298%; animation-delay: 0.543274s;"></div><div class="star" style="left: 93.6807%; top: 29.2062%; animation-delay: 0.313963s;"></div><div class="star" style="left: 31.0557%; top: 11.6932%; animation-delay: 0.0962377s;"></div><div class="star" style="left: 15.6254%; top: 92.7973%; animation-delay: 0.170089s;"></div><div class="star" style="left: 67.0395%; top: 53.6158%; animation-delay: 0.451294s;"></div><div class="star" style="left: 52.3492%; top: 47.8436%; animation-delay: 1.73002s;"></div><div class="star" style="left: 78.3547%; top: 73.8691%; animation-delay: 1.63581s;"></div><div class="star" style="left: 0.855129%; top: 54.4853%; animation-delay: 1.36615s;"></div><div class="star" style="left: 28.1894%; top: 33.2445%; animation-delay: 0.654195s;"></div><div class="star" style="left: 70.3418%; top: 60.4665%; animation-delay: 1.9859s;"></div><div class="star" style="left: 44.3327%; top: 99.0917%; animation-delay: 0.938865s;"></div><div class="star" style="left: 13.4297%; top: 33.2233%; animation-delay: 0.609573s;"></div><div class="star" style="left: 51.7474%; top: 39.113%; animation-delay: 0.915877s;"></div><div class="star" style="left: 3.65282%; top: 71.2428%; animation-delay: 0.894188s;"></div><div class="star" style="left: 35.1445%; top: 52.2825%; animation-delay: 0.205564s;"></div><div class="star" style="left: 61.0379%; top: 24.9543%; animation-delay: 0.0776359s;"></div><div class="star" style="left: 34.3912%; top: 67.5667%; animation-delay: 0.520159s;"></div><div class="star" style="left: 17.0405%; top: 36.5663%; animation-delay: 0.955472s;"></div><div class="star" style="left: 22.5993%; top: 50.7963%; animation-delay: 1.37846s;"></div><div class="star" style="left: 32.8334%; top: 48.3558%; animation-delay: 1.58677s;"></div><div class="star" style="left: 67.4326%; top: 47.9431%; animation-delay: 1.15065s;"></div>
+
+<div class="firework" style="left: 78.4975%; top: 64.6579%; background: rgb(255, 177, 0);"></div><div class="firework" style="left: 62.4356%; top: 51.3299%; background: rgb(38, 0, 255);"></div></body></html>
